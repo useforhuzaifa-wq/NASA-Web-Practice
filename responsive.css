@@ -1,0 +1,902 @@
+/* Navbar Responsive with all Device */
+@media (max-width: 992px) {
+
+  /* OVERLAY BACKGROUND */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 85%;
+    height: 100vh;
+
+    /* Gradient effect */
+    background: linear-gradient(
+      135deg,
+      rgba(0,0,0,0.95),
+      rgba(255,255,255,0.08)
+    );
+
+    backdrop-filter: blur(10px);
+
+    padding: 6rem 2rem 2rem;
+    transition: all 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 999;
+
+    box-shadow: 5px 0 40px rgba(0,0,0,0.6);
+  }
+
+  /* OPEN STATE */
+  .nav-toggle:checked ~ .nav-container .nav-menu {
+    left: 0;
+  }
+
+  /* MENU ITEMS */
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 1.8rem;
+    align-items: flex-start;
+  }
+
+  .nav-menu a,
+  .dd-label {
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.5s forwards;
+  }
+
+  .nav-toggle:checked ~ .nav-container .nav-menu a,
+  .nav-toggle:checked ~ .nav-container .dd-label {
+    animation-delay: 0.2s;
+  }
+
+  /* ANIMATION */
+  @keyframes slideIn {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* HIDE LEFT SEARCH ON MOBILE */
+  .nav-left {
+    display: none;
+  }
+
+  /* LOGO CENTER ADJUST */
+  .nav-logo {
+    justify-self: center;
+  }
+}
+@media (max-width: 992px) {
+
+  /* SHOW HAMBURGER */
+  .hamburger {
+    display: flex;
+    position: relative;
+    z-index: 1100;
+  }
+
+  /* FIX GRID */
+  .nav-container {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  /* LOGO CENTER */
+  .nav-logo {
+    justify-self: center;
+  }
+
+  /* HIDE LEFT SIDE */
+  .nav-left {
+    display: none;
+  }
+}
+
+/* hero section Responsive with all devices*/
+@media (max-width: 768px) {
+
+  .hero {
+    padding: 90px 0 0;
+  }
+
+  .hero-content {
+    margin-left: 0;
+    padding: 2rem 1.25rem;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    max-width: 100%;
+  }
+
+  .feature-strip {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 1.5rem;
+  }
+
+  .feature {
+    padding-right: 0;
+  }
+}
+
+/* Card featured Responsive with all devices*/
+@media (max-width: 768px) {
+
+  .featured-news {
+    padding: 3rem 1.25rem;
+  }
+
+  .featured-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .featured-title {
+    font-size: 1.8rem;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    height: auto;
+  }
+
+  /*  RESET GRID COMPLETELY */
+  .news-card--big,
+  .news-card--med,
+  .news-card--sm {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    height: 220px;
+  }
+
+  /* remove nth issue */
+  .news-card--sm:nth-of-type(3),
+  .news-card--sm:nth-of-type(4) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* @media (max-width: 1024px) {
+
+  .news-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    height: auto;
+  }
+
+  .news-card--big {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    height: 300px;
+  }
+
+  .news-card--med {
+    grid-column: 1;
+    height: 240px;
+  }
+
+  .news-card--sm {
+    grid-column: 2;
+    height: 240px;
+  }
+
+  .news-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+} */
+
+
+  /* text responsive */
+  .news-card__title {
+    font-size: 1.05rem;
+  }
+
+  .news-meta {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+  }
+
+
+  /* thumbs section */
+  .news-thumbs {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .thumb {
+    gap: 0.75rem;
+  }
+
+  .thumb-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .thumb-body h4 {
+    font-size: 0.85rem;
+  }
+}
+
+/*  PODCAST HERO RESPONSIVE with all devices*/
+
+@media (max-width: 768px) {
+  .podcast-hero {
+    min-height: 70vh;
+    background-position: center;
+  }
+
+  .podcast-hero__content {
+    max-width: 100%;
+    padding: 0 1.5rem 2.5rem;
+  }
+
+  .podcast-hero__title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .podcast-hero__desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .podcast-hero__cta {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .podcast-hero__content {
+    padding: 0 1rem 2rem;
+  }
+
+  .podcast-hero__title {
+    font-size: 1.6rem;
+  }
+
+  .podcast-hero__desc {
+    font-size: 0.88rem;
+  }
+
+  .podcast-hero__cta {
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width:768px){
+
+  .thumb{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+
+  .thumb-img{
+    width:70px;
+    height:70px;
+  }
+
+}
+@media (max-width:480px){
+
+  .thumb-img{
+    width:60px;
+    height:60px;
+  }
+
+}
+
+/* ===== NASA SCIENCE Responsive All Devices ===== */
+
+/* Tablet */
+@media (max-width: 1024px){
+
+  .nasa-science{
+    padding: 3rem 2rem 4rem;
+  }
+
+  .nasa-science__title{
+    font-size: 2.5rem;
+  }
+
+  .nasa-science__grid{
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .science-card__title{
+    font-size: 1.6rem;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 768px){
+
+  .nasa-science__head{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .nasa-science__title{
+    font-size: 2rem;
+  }
+
+  .nasa-science__more{
+    font-size: 1.2rem;
+  }
+
+  .nasa-science__grid{
+    grid-template-columns: 1fr;
+  }
+
+  .science-card{
+    aspect-ratio: 3 / 4;
+  }
+
+  .science-card__body{
+    padding: 1.2rem;
+  }
+
+  .science-card__title{
+    font-size: 1.4rem;
+  }
+
+}
+
+@media (max-width: 480px){
+
+  .nasa-science{
+    padding: 2rem 1rem 3rem;
+  }
+
+  .nasa-science__title{
+    font-size: 1.7rem;
+  }
+
+  .science-card__title{
+    font-size: 1.2rem;
+  }
+
+}
+
+/* ===== IMAGE OF THE DAY Responsive All Devices===== */
+/* Laptop */
+@media (max-width: 1200px){
+
+  .iotd{
+    gap: 2rem;
+    padding: 4rem 2rem;
+  }
+
+  .iotd__title{
+    font-size: 2.7rem;
+  }
+
+}
+
+/* Tablet */
+@media (max-width: 992px){
+
+  .iotd{
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .iotd__title{
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .iotd__subtitle{
+    font-size: 1.5rem;
+  }
+
+  .iotd__desc{
+    max-width: 100%;
+  }
+
+  .iotd__view{
+    position: static;
+    margin-top: 1rem;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 768px){
+
+  .iotd{
+    padding: 3rem 1.5rem;
+  }
+
+  .iotd__title{
+    font-size: 2rem;
+  }
+
+  .iotd__subtitle{
+    font-size: 1.3rem;
+  }
+
+  .iotd__desc{
+    font-size: .95rem;
+  }
+
+  .iotd__view{
+    font-size: 1.1rem;
+  }
+
+}
+
+@media (max-width: 480px){
+
+  .iotd{
+    padding: 2.5rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .iotd__title{
+    font-size: 1.7rem;
+  }
+
+  .iotd__subtitle{
+    font-size: 1.15rem;
+  }
+
+  .iotd__eyebrow{
+    font-size: .85rem;
+  }
+
+}
+
+/* ===== MORE NASA IMAGES Responsive All Devices ===== */
+/* Tablet */
+@media (max-width: 1024px){
+  .more-images{
+    padding:4rem 1.5rem;
+  }
+
+  .more-images__title{
+    font-size:2.5rem;
+    margin-bottom:2rem;
+  }
+
+  .more-images__grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px){
+  .more-images{
+    padding:3rem 1rem;
+  }
+
+  .more-images__title{
+    font-size:2rem;
+    margin-bottom:1.5rem;
+  }
+
+  .more-images__grid{
+    grid-template-columns:1fr;
+    gap:1.5rem;
+  }
+
+  .gallery-card__layout{
+    grid-template-columns:1fr;
+    aspect-ratio:auto;
+    gap:.5rem;
+  }
+
+  .gallery-card__main{
+    height:240px;
+  }
+
+  .gallery-card__side{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+    height:120px;
+  }
+
+  .gallery-card__title{
+    font-size:1rem;
+  }
+
+  .gallery-card__meta{
+    font-size:.75rem;
+  }
+}
+
+@media (max-width: 480px){
+  .more-images__title{
+    font-size:1.7rem;
+  }
+
+  .gallery-card__main{
+    height:200px;
+  }
+
+  .gallery-card__side{
+    height:100px;
+  }
+
+  .gallery-card__title{
+    font-size:.95rem;
+  }
+}
+
+/* ===== NEWSLETTER / EXPLORE INBOX Responsive All Devices ===== */
+
+/* Laptop */
+@media (max-width: 1200px){
+  .inbox__content{
+    padding:3.5rem 4rem;
+    max-width:650px;
+  }
+
+  .inbox__title{
+    font-size:3.2rem;
+  }
+}
+/* Tablet */
+@media (max-width: 992px){
+  .inbox__content{
+    padding:3rem 2.5rem;
+    max-width:580px;
+  }
+
+  .inbox__title{
+    font-size:2.7rem;
+    margin-bottom:1.5rem;
+  }
+
+  .inbox__desc,
+  .inbox__policy{
+    font-size:.95rem;
+  }
+
+  .inbox__cta{
+    font-size:1.15rem;
+  }
+}
+/* Mobile */
+@media (max-width: 768px){
+  .inbox__content{
+    padding:2.5rem 1.5rem;
+    max-width:100%;
+  }
+
+  .inbox__title{
+    font-size:2.1rem;
+    line-height:1.2;
+    margin-bottom:1rem;
+  }
+
+  .inbox__desc,
+  .inbox__policy{
+    font-size:.9rem;
+  }
+
+  .inbox__policy{
+    margin-bottom:1.5rem;
+  }
+
+  .inbox__cta{
+    font-size:1rem;
+    gap:.5rem;
+  }
+}
+@media (max-width: 480px){
+  .inbox__content{
+    padding:2rem 1rem;
+  }
+
+  .inbox__title{
+    font-size:1.7rem;
+  }
+
+  .inbox__desc,
+  .inbox__policy{
+    font-size:.85rem;
+  }
+
+  .inbox__cta{
+    font-size:.95rem;
+  }
+}
+
+/* ===== FREEDOM 250 Responsive with All Devices ===== */
+/* Laptop */
+@media (max-width: 1200px){
+  .freedom__inner{
+    gap:3rem;
+  }
+
+  .freedom__title{
+    font-size:2.8rem;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px){
+  .freedom{
+    padding:5rem 1.5rem;
+  }
+
+  .freedom__inner{
+    grid-template-columns:1fr;
+    gap:2.5rem;
+  }
+
+  .freedom__title{
+    font-size:2.4rem;
+  }
+
+  .freedom__lead{
+    font-size:1.1rem;
+  }
+
+  .freedom__desc{
+    max-width:100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px){
+  .freedom{
+    padding:4rem 1rem;
+  }
+
+  .freedom__eyebrow{
+    font-size:1rem;
+    margin-bottom:1rem;
+  }
+
+  .freedom__title{
+    font-size:2rem;
+    margin-bottom:1.2rem;
+  }
+
+  .freedom__lead{
+    font-size:1rem;
+  }
+
+  .freedom__desc{
+    font-size:.95rem;
+    line-height:1.6;
+  }
+
+  .freedom__cta{
+    font-size:1rem;
+    gap:.5rem;
+  }
+
+  .freedom__credit{
+    font-size:.85rem;
+    margin-top:-.5rem;
+  }
+}
+@media (max-width: 480px){
+  .freedom__title{
+    font-size:1.7rem;
+  }
+
+  .freedom__desc{
+    font-size:.9rem;
+  }
+
+  .freedom__cta{
+    font-size:.95rem;
+  }
+
+  .freedom__credit{
+    font-size:.8rem;
+  }
+}
+
+/* ===== NASA TECHNOLOGY GALLERY Responsive with All Devices ===== */
+@media (max-width: 1200px){
+  .tech{
+    padding:4rem 2rem;
+  }
+
+  .tech__grid{
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:180px;
+  }
+
+  .tech__tile--big{
+    grid-column:span 2;
+    grid-row:span 2;
+  }
+}
+
+@media (max-width: 992px){
+  .tech{
+    padding:3rem 1.5rem;
+  }
+
+  .tech__head{
+    flex-direction:column;
+    gap:1rem;
+  }
+
+  .tech__title{
+    font-size:1.8rem;
+  }
+
+  .tech__grid{
+    grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:170px;
+  }
+}
+/* Mobile */
+@media (max-width: 768px){
+  .tech{
+    padding:3rem 1rem;
+  }
+
+  .tech__title{
+    font-size:1.5rem;
+  }
+
+  .tech__gallery{
+    font-size:1rem;
+  }
+
+  .tech__count{
+    font-size:.75rem;
+  }
+
+  .tech__grid{
+    grid-template-columns:repeat(2,1fr);
+    grid-auto-rows:150px;
+    gap:5px;
+  }
+
+  .tech__tile--big{
+    grid-column:span 2;
+    grid-row:span 2;
+  }
+}
+@media (max-width: 480px){
+  .tech__title{
+    font-size:1.3rem;
+  }
+
+  .tech__grid{
+    grid-template-columns:1fr;
+    grid-auto-rows:220px;
+  }
+
+  .tech__tile--big{
+    grid-column:span 1;
+    grid-row:span 1;
+  }
+
+  .tech__gallery{
+    font-size:.95rem;
+  }
+}
+
+/* ===== Responsive Footer ===== */
+
+/* Laptop */
+@media (max-width: 1200px){
+  .nfooter{
+    padding:4rem 2rem 2rem;
+  }
+
+  .nfooter__inner{
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:2rem;
+  }
+}
+
+@media (max-width: 992px){
+  .nfooter{
+    padding:3rem 1.5rem 2rem;
+  }
+
+  .nfooter__inner{
+    grid-template-columns:1fr 1fr;
+    gap:2rem;
+  }
+
+  .nfooter__title{
+    font-size:1.15rem;
+  }
+
+  .nfooter__desc,
+  .nfooter__links a{
+    font-size:.95rem;
+  }
+
+  .nfooter__legal{
+    gap:1rem;
+  }
+
+  .nfooter__meta{
+    gap:1.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px){
+  .nfooter{
+    padding:3rem 1rem 2rem;
+  }
+
+  .nfooter__inner{
+    grid-template-columns:1fr;
+    gap:2rem;
+  }
+
+  .nfooter__logo img{
+    width:60px;
+    height:60px;
+    margin-bottom:1.5rem;
+  }
+
+  .nfooter__title{
+    font-size:1rem;
+  }
+
+  .nfooter__desc{
+    max-width:100%;
+    font-size:.9rem;
+  }
+
+  .nfooter__socials{
+    flex-wrap:wrap;
+  }
+
+  .nfooter__legal{
+    flex-direction:column;
+    gap:.8rem;
+  }
+
+  .nfooter__meta{
+    flex-direction:column;
+    gap:.8rem;
+    font-size:.85rem;
+  }
+}
+
+@media (max-width: 480px){
+  .nfooter__desc,
+  .nfooter__links a,
+  .nfooter__about,
+  .nfooter__join{
+    font-size:.88rem;
+  }
+
+  .nfooter__socials a{
+    width:34px;
+    height:34px;
+    font-size:.85rem;
+  }
+
+  .nfooter__legal a{
+    font-size:.82rem;
+  }
+
+  .nfooter__meta{
+    font-size:.8rem;
+  }
+}

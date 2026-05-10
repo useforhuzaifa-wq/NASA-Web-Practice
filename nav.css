@@ -1,0 +1,234 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--secondary-color);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 80px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* LEFT cluster */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  justify-self: start;
+}
+.explore-link {
+  color: var(--bg-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .25rem 0;
+}
+.explore-link:hover { color: var(--third-color); }
+.nav-search input {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: var(--bg-primary);
+  padding: .55rem 1rem;
+  border-radius: 4px;
+  width: 240px;
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .25s, background .25s;
+  font-family: inherit;
+}
+.nav-search input::placeholder 
+{ color: #888; }
+.nav-search input:focus {
+  border-color: var(--third-color);
+}
+
+/* CENTER logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+.nav-logo img {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
+/* NASA+ LIVE */
+.nasa-plus a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 700;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--bg-primary);
+  border: 1.5px solid #ff2a2a;
+  background: rgba(255, 42, 42, 0.08);
+  padding: 2px 6px;
+  border-radius: 3px;
+  line-height: 1;
+}
+.live-badge:hover{
+    background-color: #ff4521;
+}
+.nasa-plus a::after { display: none; }
+
+/* menu */
+.nav-menu {
+  justify-self: end;
+}
+.nav-menu ul {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-menu a {
+  color: var(--bg-primary);
+  font-weight: 500;
+  font-size: .95rem;
+  position: relative;
+  padding: .25rem 0;
+  transition: color .25s ease;
+}
+.nav-menu a:hover { color: var(--third-color); }
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 2px;
+  background: var(--third-color);
+  transition: width .3s ease;
+}
+.nav-menu a:hover::after { width: 100%; }
+.caret {
+  font-size: .7rem;
+  opacity: .8;
+  display: inline-block;
+  transition: transform .3s ease;
+}
+
+/* dropdown (click-based via hidden checkbox) */
+.has-dropdown { position: relative; }
+.dd-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0; height: 0;
+}
+.dd-label {
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--bg-primary);
+  font-weight: 500;
+  font-size: 1.3rem;
+  padding: .25rem 0;
+  transition: color .25s ease;
+}
+.dd-label:hover { color: var(--third-color); }
+.explore-link.dd-label {
+  color: var(--bg-primary);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* rotate caret when open */
+.dd-toggle:checked ~ .dd-label .caret {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--secondary-color); 
+  min-width: 200px;
+  padding: .5rem 0;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 100;
+}
+.dd-toggle:checked ~ .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Left-aligned dropdown (Explore) */
+.dropdown-left {
+  left: 0;
+  transform: translateX(0) translateY(8px);
+}
+.dropdown-left::before {
+  left: 24px;
+  transform: rotate(45deg);
+}
+.dd-toggle:checked ~ .dropdown-left {
+  transform: translateX(0) translateY(0);
+}
+.nav-menu ul.dropdown,
+ul.dropdown {
+  display: block;
+  flex-direction: column;
+  gap: 0;
+}
+.nav-menu ul.dropdown li,
+ul.dropdown li {
+  display: block;
+  width: 100%;
+}
+.dropdown li a {
+  display: block;
+  width: 100%;
+  padding: .65rem 1.25rem;
+  color: var(--bg-primary);
+  font-size: .9rem;
+  transition: background .2s, padding-left .2s;
+}
+.dropdown li a::after { display: none; }
+.dropdown li a:hover {
+  background: var(--bg-primary);
+  color: var(--third-color);
+  padding-left: 1.6rem;
+}
+
+/* hamburger */
+.nav-toggle { display: none; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--bg-primary);
+  border-radius: 2px;
+  transition: transform .35s ease, opacity .25s ease;
+}
